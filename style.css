@@ -589,3 +589,81 @@ a.shot-link:hover img{opacity:1;filter:brightness(1.06);border-color:rgba(167,13
 /* Anchors under the sticky nav */
 section[id],article[id]{scroll-margin-top:76px}
 @media (max-width:720px){section[id],article[id]{scroll-margin-top:116px}}
+
+/* ===== Proof cards, brand strip, recognition, kind words (Dec 2026) ===== */
+.proof{padding-top:8px}
+.kpis,.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border:0;background:none;border-radius:0;overflow:visible}
+.kpis .kpi,.kpis .kpi:nth-child(n){position:relative;display:flex;flex-direction:column;padding:20px 20px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.kpis .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),transparent);opacity:.55}
+.kpi-k{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:.02em;color:var(--faint);margin-bottom:14px}
+.kpi-sw{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+.kpi-sw.sw2{background:#3b82f6}.kpi-sw.sw4{background:#f59e0b}
+.kpis .kpi b{font-size:clamp(28px,2.6vw,36px);font-weight:650;letter-spacing:-.045em;line-height:1.02;white-space:nowrap;background:linear-gradient(180deg,#fff 30%,#c9b8fb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpis .kpi .kpi-u{margin-top:6px;font-size:14px;font-weight:550;color:var(--accent)}
+.kpis .kpi .kpi-s{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--muted)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .kpis .kpi:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.38);box-shadow:0 18px 44px -22px rgba(124,58,237,.55)}
+}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){
+  .kpis{grid-template-columns:1fr;gap:10px}
+  .kpis .kpi,.kpis .kpi:nth-child(n){padding:16px 16px 15px}
+  .kpis .kpi b{font-size:34px}
+}
+
+/* Brand strip */
+.brands{margin-top:28px;display:flex;align-items:center;gap:18px}
+.brands-k{flex:none;margin:0;max-width:11ch;line-height:1.35}
+.brands-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.brands-track{display:flex;width:max-content;animation:brands-scroll 60s linear infinite}
+.brands-viewport:hover .brands-track{animation-play-state:paused}
+.brands-list{list-style:none;display:flex;gap:10px;padding-right:10px}
+.brand{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);white-space:nowrap;color:#b8b8c1;font-size:15px;font-weight:600;letter-spacing:-.015em;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.brand img{width:auto;height:18px;opacity:.82;flex:none}
+.brand:hover{color:var(--text);border-color:var(--line2);background:rgba(255,255,255,.05)}
+@keyframes brands-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:720px){
+  .brands{flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px}
+  .brands-k{max-width:none}
+  .brands-viewport{width:100%;flex:none}
+  .brands-track{animation-duration:48s}
+  .brand{height:40px;padding:0 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brands-track{animation:none;width:auto}
+  .brands-viewport{-webkit-mask-image:none;mask-image:none}
+  .brands-list{flex-wrap:wrap}
+  .brands-list[aria-hidden="true"]{display:none}
+}
+
+/* Recognition */
+.recog{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.recog .eyebrow{margin-right:6px}
+.recog a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--muted);text-decoration:none;background:rgba(255,255,255,.02);transition:color .2s ease,border-color .2s ease,background .2s ease}
+.recog a .ic-sm{color:var(--accent)}
+.recog a:hover{color:var(--text);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.07)}
+@media (max-width:520px){.recog .eyebrow{flex-basis:100%;margin:0 0 -2px}.recog a{font-size:13px}}
+
+/* Kind words */
+.kind .sec-head{align-items:baseline}
+.kind-note{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quote{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:28px 28px 22px;border:1px solid var(--line);border-radius:var(--radius);background:radial-gradient(120% 90% at 0% 0%,rgba(124,58,237,.14),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));overflow:hidden;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.q-mark{width:28px;height:21px;color:var(--accent);opacity:.9}
+.quote blockquote{flex:1}
+.quote blockquote p{font-size:clamp(18px,1.9vw,21px);line-height:1.5;font-weight:500;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.quote figcaption{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.q-src{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--line2);border-radius:50%;background:rgba(255,255,255,.04);color:var(--text)}
+.q-src .ic{width:15px;height:15px}
+.q-who{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.q-who b{font-size:14.5px;font-weight:600;color:var(--text)}
+.q-who span{font-size:12.5px;color:var(--faint)}
+.q-date{margin-left:auto;flex:none;font-family:var(--mono);font-size:12px;color:var(--faint);padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .quote:hover{transform:translateY(-3px);border-color:rgba(167,139,250,.38);box-shadow:0 22px 50px -26px rgba(124,58,237,.6)}
+}
+@media (max-width:720px){
+  .quotes{grid-template-columns:1fr;gap:12px}
+  .quote{padding:22px 20px 18px;gap:20px}
+  .kind .sec-head{flex-direction:column;align-items:flex-start;gap:6px}
+}
